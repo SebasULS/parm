@@ -1,0 +1,8 @@
+# Configuración de build para Netlify (tiene prioridad sobre la de la interfaz web).
+# Netlify ya instala las dependencias con pnpm (detecta pnpm-lock.yaml) usando la
+# versión fijada en "packageManager" de package.json, así que no hace falta
+# "npm install -g pnpm".
+[build]
+  command = "pnpm build:prod"
+  # Vite genera el front en dist/ (en la raíz del repositorio)
+  publish = "dist"
