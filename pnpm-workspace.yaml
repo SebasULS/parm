@@ -1,0 +1,14 @@
+# Front (carpeta raíz) + API (server/) en un solo "pnpm install"
+packages:
+  - server
+
+# ---------- Seguridad (pnpm 10 o superior) ----------
+# pnpm no ejecuta los scripts de instalación de las dependencias, salvo los de esta lista.
+# Así un paquete comprometido no puede correr código en tu PC al instalarse.
+allowBuilds:
+  esbuild: true
+  '@nestjs/core': false   # su script solo muestra un mensaje de donaciones
+
+# No instala versiones publicadas hace menos de 24 horas (minutos):
+# da tiempo a que se detecte y retire una versión maliciosa recién subida. Requiere pnpm 10.16+.
+minimumReleaseAge: 1440
